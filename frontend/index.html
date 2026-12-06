@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite User Management - Web Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SQLite User Management System</h1>
+            <p>Web interface for managing users with SQLite</p>
+        </header>
+
+        <main>
+            <!-- Sample Data Section -->
+            <section class="section">
+                <h2>Create Sample Users</h2>
+                <button id="createSampleBtn" class="btn btn-primary">Create Sample Data</button>
+                <div id="sampleMessage" class="message"></div>
+            </section>
+
+            <!-- User List Section -->
+            <section class="section">
+                <h2>Users List</h2>
+                <div id="usersList">
+                    <p>Loading users...</p>
+                </div>
+            </section>
+
+            <!-- Add User Form -->
+            <section class="section">
+                <h2>Add New User</h2>
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="0" max="150">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </form>
+            </section>
+
+            <!-- Update User Section -->
+            <section class="section">
+                <h2>Update User</h2>
+                <div class="form-group">
+                    <label for="updateUserId">User ID:</label>
+                    <input type="number" id="updateUserId" name="updateUserId" min="1" required>
+                </div>
+                <form id="updateUserForm">
+                    <div class="form-group">
+                        <label for="updateName">Name:</label>
+                        <input type="text" id="updateName" name="updateName">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateEmail">Email:</label>
+                        <input type="email" id="updateEmail" name="updateEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateAge">Age:</label>
+                        <input type="number" id="updateAge" name="updateAge" min="0" max="150">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Update User</button>
+                </form>
+            </section>
+
+            <!-- Delete User Section -->
+            <section class="section">
+                <h2>Delete User</h2>
+                <div class="form-group">
+                    <label for="deleteUserId">User ID:</label>
+                    <input type="number" id="deleteUserId" name="deleteUserId" min="1" required>
+                </div>
+                <button id="deleteBtn" class="btn btn-danger">Delete User</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>SQLite Database Application &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
